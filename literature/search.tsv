@@ -1,0 +1,24 @@
+type	query	observed_utc	reported	returned	incomplete
+code	"Forsythe" "polygonal membranes" in:file	Thu, 31 Dec 2026 12:42:23 GMT	1	1	False
+code	"Forsythe" "membranes" "eigenvalues" extension:md in:file	Thu, 31 Dec 2026 12:42:27 GMT	3	3	False
+repositories	"Forsythe" "polygonal membranes" in:readme is:public	Thu, 31 Dec 2026 12:42:27 GMT	0	0	False
+code	"Forsythe" "polygonal" "finite" extension:tex in:file	Thu, 31 Dec 2026 12:42:28 GMT	0	0	False
+code	"1954.4.467" in:file	Thu, 31 Dec 2026 12:42:28 GMT	1	1	False
+code	"pjm-v4-n3-p08" in:file	Thu, 31 Dec 2026 12:42:29 GMT	0	0	False
+code	"Forsythe" "mass lumping" in:file	Thu, 31 Dec 2026 12:42:30 GMT	5	5	False
+code	"Forsythe" "discrete" "eigenvalues" repo:alexlegeartis/MathNotSlop in:file	Thu, 31 Dec 2026 12:42:30 GMT	0	0	True
+code	"Forsythe" "membrane" repo:aadrianvv/kiwi-math-slopdrop in:file	Thu, 31 Dec 2026 12:42:31 GMT	0	0	True
+code	"Forsythe" "polygons" "eigenvalue" extension:lean in:file	Thu, 31 Dec 2026 12:42:31 GMT	0	0	False
+issues	"Forsythe" "polygonal membranes" is:public	Thu, 31 Dec 2026 12:42:32 GMT	0	0	False
+repositories	"Forsythe" "convex" "membrane" in:readme is:public	Thu, 31 Dec 2026 12:42:32 GMT	3	3	False
+code	"polygonal membranes" extension:tex in:file	Thu, 31 Dec 2026 12:42:33 GMT	1	1	False
+code	"polygonal membranes" extension:md in:file	Thu, 31 Dec 2026 12:47:39 GMT	2	2	False
+code	"forsythe" "five-point" "convex" extension:md in:file	Thu, 31 Dec 2026 12:43:56 GMT	2	2	False
+code	"forsythe" "polygonal" "frequency" extension:md in:file	Thu, 31 Dec 2026 12:43:57 GMT	14	14	False
+code	"Forsythe" "finite differences" extension:tex in:file	Thu, 31 Dec 2026 12:47:45 GMT	6	6	False
+code	"polygonal membrane" "difference" extension:md in:file	Thu, 31 Dec 2026 12:47:46 GMT	5	5	False
+code	"Forsythe" "convex" "eigenvalue" extension:tex in:file	Thu, 31 Dec 2026 12:47:47 GMT	10	10	False
+code	"Forsythe" "discrete Laplacian" in:file	Thu, 31 Dec 2026 12:47:48 GMT	44	44	False
+code	"Forsythe" "eigenvalue" "mesh" extension:md in:file	Thu, 31 Dec 2026 12:47:49 GMT	74	74	False
+code	"Forsythe" "eigenvalue" repo:aadrianvv/kiwi-math-slopdrop in:file	Thu, 31 Dec 2026 12:47:50 GMT	0	0	True
+code	"1954.4.467" extension:tex in:file	Thu, 31 Dec 2026 12:47:50 GMT	0	0	False

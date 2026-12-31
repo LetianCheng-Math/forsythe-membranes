@@ -1,0 +1,4 @@
+Local configurations: 6561
+BD - DE, histogram over retained centres: [(0, 21600), (1, 3456), (2, 216)]
+Twice the diagonal excess: [(0, 1456), (1, 896), (2, 1888), (3, 384), (4, 1352), (6, 504), (8, 81)]
+Floating-point cross-check: {'one-step equality': 4, 'squares': 4, 'polygons': 1490}

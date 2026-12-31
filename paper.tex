@@ -1,0 +1,456 @@
+% Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,tikz}
+\usepackage[a4paper,left=27mm,right=27mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\definecolor{ink}{HTML}{142A3A}
+\definecolor{teal}{HTML}{006C68}
+\definecolor{ochre}{HTML}{AE4C16}
+\definecolor{fog}{HTML}{E7F2F0}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+pdftitle={A sharp mesh-halving inequality for polygonal membranes},pdfauthor={Letian Cheng}]{hyperref}
+\renewcommand{\sfdefault}{lmss}
+\makeatletter
+\def\ps@note{%
+ \def\@oddhead{\small\sffamily\color{teal}LETIAN CHENG\hfill POLYGONAL MEMBRANES}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{\footnotesize\sffamily\color{ink}Research draft\hfill\thepage}%
+ \let\@evenfoot\@oddfoot}
+\renewcommand\section{\@startsection{section}{1}{0pt}{12pt}{6pt}{\sffamily\bfseries\Large\color{teal}}}
+\makeatother
+\pagestyle{note}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.4em}
+\linespread{1.055}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\bign}[1]{\left\lVert #1\right\rVert}
+\newcommand{\eqdef}{\mathrel{:=}}
+\newcommand{\inter}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dotA}[1]{\fill[ink] #1 circle (2.6pt);}
+\newcommand{\dotC}[1]{\fill[teal] #1 ++(-2.5pt,-2.5pt) rectangle ++(5pt,5pt);}
+\newcommand{\dotM}[1]{\draw[ochre,fill=white,line width=.9pt] #1 circle (2pt);}
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{teal}\small SPECTRAL THEORY \quad / \quad 31 DECEMBER 2026}\par
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont
+A sharp mesh-halving inequality\\for polygonal membranes\par}
+\vspace{2pt}
+{\large Letian Cheng}\par
+\vspace{3pt}
+{\color{teal}\hrule height .9pt}
+\vspace{4pt}
+
+\textbf{Abstract.}
+For a convex membrane tiled by grid squares and half-squares, we prove that
+the lowest eigenvalue of the five-point Dirichlet difference operator lies
+strictly below its continuum counterpart at every admissible mesh.
+This answers a question of G.~E.~Forsythe from 1954.
+We obtain a stronger lower bound by comparing two consecutive grids.
+The bound is sharp, with equality precisely for squares parallel to the grid.
+The comparison uses a matrix counting incidences between vertices and cells.
+
+\section{The all-mesh question}
+
+Write $\lambda$ for the first Dirichlet eigenvalue of $-\Delta$ on a bounded
+open convex polygon $\Omega$. Following Forsythe \cite[pp.~468--470]{F},
+suppose that $\overline\Omega$ is a finite union of squares of the grid
+$h\Z^2$ and halves of these squares cut along a diagonal.
+Assume that at least one grid point lies in $\Omega$.
+For the adjacency matrix $H_h$ of the interior grid points at distance $h$
+write
+\[
+  \rho_h=\lambda_{\max}(H_h),\qquad
+  \lambda_h=\frac{4-\rho_h}{h^2},\qquad
+  \theta_h=\arccos(\rho_h/4).
+\]
+Thus $\lambda_h$ is the least eigenvalue of the ordinary five-point operator
+with zero boundary values. Every finite grid graph has $0\le\rho_h<4$,
+as is seen by extending a vector by zero and summing squared differences.
+In particular $0<\theta_h\le\pi/2$.
+
+Forsythe proved $\lambda_h<\lambda$ for sufficiently small $h$ and
+conjectured the inequality for every such $h$ \cite[p.~470]{F}.
+The following estimate gives a computable correction.
+
+\begin{theorem}\label{main}
+For every admissible mesh, one has
+\begin{equation}\label{sharp}
+  \lambda_h < \frac{2}{h^2}
+      \arccos^2\!\left(1-\frac{h^2\lambda_h}{4}\right) \le \lambda .
+\end{equation}
+Equality in the second inequality holds exactly when $\Omega$ is a square
+with sides parallel to the grid.
+\end{theorem}
+
+The middle expression is $2\theta_h^2/h^2$. We will show that it increases
+weakly under each halving of the mesh. The argument compares two finite graphs.
+The passage to the continuum requires only smooth test functions.
+
+For example, a square of side $2h$ has a single old vertex.
+The five-point rule gives $4/h^2$, whereas the correction in
+\eqref{sharp} gives $\pi^2/(2h^2)$, the exact eigenvalue.
+For general shapes the correction has expansion
+$\lambda_h+h^2\lambda_h^2/24+O(h^4\lambda_h^3)$ as $h^2\lambda_h\to0$.
+
+\newpage
+\section{Two grids and a block matrix}
+We prove the following step, with a norm estimate that will also give
+the equality case.
+\begin{theorem}\label{step}
+For the two grids of mesh $h$ and $h/2$,
+\begin{equation}\label{doubling}
+             \rho_{h/2}^2\le 8+2\rho_h.
+\end{equation}
+Equivalently, $2\theta_{h/2}\ge\theta_h$.
+Equality holds precisely for grid-aligned squares.
+\end{theorem}
+
+Rescale to $h=1$. The sides of $\Omega$ have normals in
+$\U\cup\V$, where
+\[
+ \U=\{(\pm1,0),(0,\pm1)\},\qquad \V=\{(\pm1,\pm1)\}.
+\]
+Throughout, $e,f$ denote perpendicular members of $\U$.
+Each side inequality is $\nu\cdot x<b_\nu$ with $b_\nu$ an integer.
+Indeed the boundary follows edges or diagonals of the tiling.
+We use only this half-plane description. At an interior lattice point
+each side has integer slack at least one. In particular every unit axial
+neighbour lies in $\overline\Omega$.
+
+Separate the interior half-grid points into the old vertices
+$\A=\Omega\cap\Z^2$, the cell centres
+$\C=\Omega\cap(\Z+\tfrac12)^2$ and the edge midpoints $\M$ with just
+one half-integral coordinate. The unit square about each $z\in\C$ lies in
+$\overline\Omega$. Indeed its half-extent in a side normal is $1/2$
+for axial sides and $1$ for diagonal sides, at most the slack at $z$.
+\begin{center}
+\begin{tikzpicture}[scale=.87]
+\fill[fog] (0,0)--(5,0)--(5,2)--(4,3)--(0,3)--cycle;
+\draw[step=1,ink!28,thin] (0,0) grid (5,3);
+\draw[ink,thick] (0,0)--(5,0)--(5,2)--(4,3)--(0,3)--cycle;
+\foreach \x in {1,2,3,4} \foreach \y in {1,2} {\dotA{(\x,\y)}}
+\foreach \x in {.5,1.5,2.5,3.5,4.5} \foreach \y in {.5,1.5} {\dotC{(\x,\y)}}
+\foreach \x in {.5,1.5,2.5,3.5} {\dotC{(\x,2.5)}}
+\foreach \x in {.5,1.5,2.5,3.5,4.5} \foreach \y in {1,2} {\dotM{(\x,\y)}}
+\foreach \x in {1,2,3,4} \foreach \y in {.5,1.5,2.5} {\dotM{(\x,\y)}}
+\draw[ink,thin] (4.4,2.4)--(4.6,2.6) (4.6,2.4)--(4.4,2.6);
+\dotA{(6.15,2.45)}\dotC{(6.15,1.82)}\dotM{(6.15,1.19)}
+\draw[ink,thin] (6.05,.46)--(6.25,.66) (6.25,.46)--(6.05,.66);
+\node[right,font=\small] at (6.43,2.45) {$\A$\quad Old vertex};
+\node[right,font=\small] at (6.43,1.82) {$\C$\quad Cell centre};
+\node[right,font=\small] at (6.43,1.19) {$\M$\quad Edge midpoint};
+\node[right,font=\small] at (6.43,.56) {Centre on the boundary};
+\end{tikzpicture}
+\end{center}
+The fine graph is bipartite between $\A\cup\C$ and $\M$.
+Let $Q$ be the restriction of $H_{1/2}^2$ to $\A\cup\C$. Its largest
+eigenvalue is $\rho_{1/2}^2$ by the singular value decomposition.
+Let $H=H_1$, let $J$ be unit axial adjacency on $\C$, and set
+$D_{az}=1$ if $a$ is a corner of the cell centred at $z$, zero otherwise.
+If $k_z$ counts the side midpoints of this cell on $\partial\Omega$, then
+\begin{equation}\label{blocks}
+ Q=\begin{pmatrix} B&2D\\2D\T&E\end{pmatrix},
+ \qquad B=4I+H,\qquad E=4I+J-\operatorname{diag}(k_z).
+\end{equation}
+Indeed, each old vertex has four interior midpoints. Adjacent points of
+the same type have one two-step path. An incident vertex and centre have
+two, since both intervening midpoints lie next to the old vertex.
+
+\newpage
+\section{The block on cell centres}
+
+All norms of matrices below are Euclidean operator norms.
+Put $\beta=4+\rho_1=\|B\|$. We first compare the two diagonal blocks.
+
+\begin{lemma}\label{intertwine}
+One has $BD\ge DE$ entry by entry. Consequently $\|E\|\le\beta$.
+\end{lemma}
+
+\begin{proof}
+Fix $a\in\A$ and $z\in\C$. After cancelling $4D$, the required
+inequality is
+\begin{equation}\label{count}
+ (HD)_{az}+k_zD_{az}\ \ge\ (DJ)_{az}.
+\end{equation}
+It suffices to treat pairs for which the right side is positive.
+
+\textit{Nonincident pair.}
+Here $z=a+(3e+f)/2$ after naming the two directions.
+There is at most one contribution on the right, through $z-e$.
+We claim that $a+e$ is interior. Otherwise a supporting side through
+$a+e$ has $\nu\cdot e=1$ and slack one at $a$.
+But $\nu\cdot(z-a)=(3+\nu\cdot f)/2\ge1$, contrary to $z\in\Omega$.
+The old neighbour $a+e$ therefore contributes on the left.
+
+\textit{Incident pair.} Write $z=a+(e+f)/2$. The candidates for $HD$
+are $a+e,a+f$, and those for $DJ$ are $z-e,z-f$.
+For each missing old neighbour we must either lose a candidate on the
+right or gain a term in $k_z$.
+
+If $a+e$ lies on a supporting side, the normal of that side is
+$e$, $e+f$ or $e-f$. The middle possibility would put $z$ on the
+side. For normal $e$ the midpoint $z+e/2$ lies on the boundary,
+contributing to $k_z$. For normal $e-f$ the centre $z-f$ lies on
+the supporting line, hence is absent from $\C$.
+Interchanging $e$ and $f$ uses the distinct midpoint $z+f/2$ or the
+distinct centre $z-e$. This proves \eqref{count} even if two neighbours
+are missing.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.08]
+\begin{scope}
+\fill[fog](-.55,-.84) rectangle (1,1.24);
+\draw[teal,thick](1,-.84)--(1,1.24);
+\draw[ink!45] (0,0) rectangle (1,1);
+\dotA{(0,0)}\dotC{(.5,.5)}\dotM{(1,.5)}
+\draw[ochre,thick,fill=white] (1,0) circle (2.6pt);
+\node[left] at (-.06,0){$a$};
+\node[above] at (.5,.55){$z$};
+\node[right] at (1.05,0){$a+e$};
+\node[right] at (1.05,.5){$z+e/2$};
+\node[anchor=north,font=\small] at (.72,-.94) {Axial side};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+\fill[fog] (-.55,-.84)--(.16,-.84)--(1.4,.4)--(1.4,1.24)--(-.55,1.24)--cycle;
+\draw[teal,thick](.16,-.84)--(1.4,.4);
+\draw[ink!45] (0,0) rectangle (1,1);
+\dotA{(0,0)}\dotC{(.5,.5)}
+\draw[ochre,thick,fill=white] (1,0) circle (2.6pt);
+\draw[ochre,thick] (.42,-.58)--(.58,-.42) (.42,-.42)--(.58,-.58);
+\node[left] at (-.06,0){$a$};
+\node[above] at (.5,.55){$z$};
+\node[right] at (1.05,0){$a+e$};
+\node[right] at (.62,-.57){$z-f$};
+\node[anchor=north,font=\small] at (.72,-.94) {Diagonal side};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textit{From entries to eigenvalues.}
+If $\C$ is empty there is nothing to prove about $E$.
+Otherwise choose a nonnegative eigenvector $v\ne0$ of $E$ for
+$\eta=\|E\|$, possible since $E$ is symmetric and entrywise nonnegative.
+If $Dv\ne0$, then $B Dv\ge\eta Dv$. Taking the inner product with
+$Dv$ gives $\eta\le\beta$.
+
+It remains to consider $Dv=0$. Each $z$ with $v_z>0$ has no interior
+corner. Such a cell cannot have an axially adjacent cell in $\C$.
+Indeed, the two closed cells would form a $2$ by $1$ rectangle in
+$\overline\Omega$. Both endpoints of the shared edge would be boundary
+points in the relative interiors of the two long sides. The lines of
+these sides must support $\Omega$. They confine it to a strip between
+consecutive grid lines, contrary to $\A\ne\varnothing$.
+Thus $(Ev)_z=(4-k_z)v_z$ at every positive entry, and $\eta\le4$.
+\end{proof}
+
+\newpage
+\section{Incidence and the paths lost at a diagonal}
+
+Let $X,Y$ be the horizontal and vertical adjacency matrices on $\A$,
+so that $H=X+Y$. Write $P\succeq0$ for a positive semidefinite matrix.
+
+\begin{lemma}\label{inc}
+One has
+\begin{equation}\label{defect}
+  B^2-4DD\T=(X-Y)^2+4L,\qquad
+  L=4I+2H+\tfrac12(XY+YX)-DD\T\succeq0 .
+\end{equation}
+In particular $2\|D\|\le\beta$.
+\end{lemma}
+
+\begin{proof}
+Expansion gives the identity even though $X$ and $Y$ need not commute.
+We prove that $L$ is diagonally dominant. At $a$ its diagonal entry
+$m_a$ counts the missing centres among the four cells incident with $a$.
+
+Two axially adjacent old vertices share exactly two interior centres.
+Indeed the midpoint of the vertices has slack at least one for each
+side, and moving half a unit transversely reduces any slack by at most
+$1/2$. Thus the corresponding entry of $L$ is zero.
+
+Two diagonally adjacent old vertices $a$ and $a+e+f$ share just one
+centre, their midpoint. The entry of $XY+YX$ counts the available
+paths through $a+e$ and $a+f$. Thus $L$ has an off-diagonal entry
+of $-1/2$ for each missing path, with contributions added. All other
+off-diagonal entries vanish.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.10]
+\fill[fog] (-.48,-1.17)--(-.17,-1.17)--(1.48,.48)--(1.48,1.35)--(-.48,1.35)--cycle;
+\draw[ink!36] (0,-1) grid (1,1);
+\draw[teal,thick] (-.17,-1.17)--(1.48,.48);
+\draw[line width=1.3pt,teal] (0,0)--(0,1)--(1,1);
+\draw[dashed,ochre,line width=1.1pt] (0,0)--(1,0)--(1,1);
+\dotA{(0,0)}\dotA{(1,1)}\dotA{(0,1)}\dotC{(.5,.5)}
+\draw[ochre,fill=white,thick] (1,0) circle (2.6pt);
+\draw[ochre,thick] (.42,-.58)--(.58,-.42) (.42,-.42)--(.58,-.58);
+\node[left] at (-.05,0) {$a$};
+\node[right] at (1.05,1) {$a+e+f$};
+\node[right] at (1.05,-.03) {$a+e$};
+\node[right] at (.63,-.69) {$a+(e-f)/2$};
+\node[anchor=west,text width=7.3cm,font=\small] at (3.65,.09)
+{The dashed path meets the boundary. The same supporting line passes through the crossed centre below it. This missing centre accounts for at most two missing paths in row $a$.};
+\end{tikzpicture}
+\end{center}
+
+For a missing path through $a+e$, a side through that point must have
+normal $e-f$. Indeed it has $\nu\cdot e=1$, and the endpoint $a+e+f$
+is interior, forcing $\nu\cdot f=-1$.
+Consequently $a+(e-f)/2$ is a missing centre. For fixed $a$ and a given
+missing centre there are at most two ordered pairs $(e,f)$ giving it,
+since $e-f$ determines the two signed coordinate directions up to the
+choice of which axis supplies $e$. The total off-diagonal absolute row
+sum is therefore at most $m_a$.
+Symmetry and $2|u_a u_b|\le u_a^2+u_b^2$ give $L\succeq0$.
+Now $4DD\T\preceq B^2$ proves the norm bound.
+\end{proof}
+For later use put $w_{ab}=-L_{ab}$ for $a\ne b$ and
+$r_a=m_a-\sum_{b\ne a}w_{ab}$. All these numbers are nonnegative.
+Grouping equal terms gives
+\begin{equation}\label{balance}
+  \langle Lu,u\rangle
+  =\sum_{a\in\A}r_a u_a^2+
+    \sum_{\{a,b\}\subset\A,\,a\ne b} w_{ab}(u_a-u_b)^2.
+\end{equation}
+
+\newpage
+\section{From two grids to the membrane}
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{step}]
+For vectors $u$ on $\A$ and $v$ on $\C$, the two lemmas give
+\begin{align*}
+ \left\langle Q\binom{u}{v},\binom{u}{v}\right\rangle
+ &= \langle Bu,u\rangle + 4\langle Dv,u\rangle+\langle Ev,v\rangle\\
+ &\le \beta(\|u\|+\|v\|)^2
+ \le 2\beta(\|u\|^2+\|v\|^2).
+\end{align*}
+This proves $\rho_{1/2}^2\le2\beta=8+2\rho_1$.
+Restoring the mesh and using the half-angle identity gives
+\[
+ \cos^2\theta_{h/2}\le\frac{1+\cos\theta_h}{2}=\cos^2(\theta_h/2).
+\]
+Both angles lie in $[0,\pi/2]$, so $2\theta_{h/2}\ge\theta_h$.
+Substituting $\rho_s=4-s^2\lambda_s$ into \eqref{doubling}
+also gives a lower bound on the change in the computed eigenvalue,
+\[
+     \lambda_{h/2}-\lambda_h\ \ge\ \frac{h^2}{32}\lambda_{h/2}^2>0.
+     \qedhere
+\]
+\end{proof}
+
+\textbf{An equality condition.}
+If equality holds in \eqref{doubling}, then $2\|D\|=\beta$,
+since the same block estimate gives
+$\lambda_{\max}(Q)\le \beta+2\|D\|$. Choose a nonnegative unit eigenvector
+$u$ for the largest eigenvalue of $DD\T$. By \eqref{defect},
+\[
+ \beta^2=4\|D\T u\|^2
+ =\|Bu\|^2-\|(X-Y)u\|^2-4\langle Lu,u\rangle\le\beta^2.
+\]
+As $B$ is positive semidefinite, $Bu=\beta u$ and $Xu=Yu$.
+In particular
+\begin{equation}\label{split}
+ Xu=Yu=(\rho_1/2)u .
+\end{equation}
+We also have $\langle Lu,u\rangle=0$, which will control the corners.
+
+\textbf{Passage to the limit.}
+Set $s_j=2^{-j}h$. Each of these grids is admissible. We only need
+\begin{equation}\label{limsup}
+ \limsup_{j\to\infty}\lambda_{s_j}\le\lambda .
+\end{equation}
+Indeed, take a nonzero real $\phi\in C_c^\infty(\Omega)$, extended by
+zero to the plane. Sampling it gives, for all sufficiently small $s=s_j$,
+\[
+ \lambda_s\le
+ \frac{s^2\displaystyle\sum_{x\in s\Z^2}\sum_{i=1}^2
+     \left|\frac{\phi(x+s e_i)-\phi(x)}{s}\right|^2}
+      {s^2\displaystyle\sum_{x\in s\Z^2}|\phi(x)|^2}
+ \longrightarrow
+ \frac{\int_\Omega|\nabla\phi|^2}{\int_\Omega|\phi|^2},
+\]
+where $e_i$ are the coordinate unit vectors. The numerator counts each
+edge once, including edges of the zero extension.
+Uniform convergence of the difference quotients on a common compact set gives the limit of the Riemann sums. Taking the infimum proves \eqref{limsup}.
+
+By \eqref{limsup}, $\theta_{s_j}\to0$, and hence
+$2\theta_{s_j}^2/s_j^2=\lambda_{s_j}(1+o(1))$.
+Theorem~\ref{step} makes the left side nondecreasing in $j$.
+Its first term is at most $\lambda$. Finally
+$4(1-\cos\theta_h)<2\theta_h^2$ gives the strict inequality.
+
+\newpage
+\section{Why equality forces a square}
+
+Equality in the second part of \eqref{sharp} forces equality in
+\eqref{doubling} at the very first step, by Section~5.
+It suffices to classify equality at one step. Set $h=1$ and use the
+nonnegative vector $u$ from \eqref{split}. Call a vertex active if $u_a>0$.
+
+\textbf{Extreme active vertices.}
+We claim that every active vertex $a$ in the lowest active row
+has $m_a=0$. Indeed $\langle Lu,u\rangle=0$, so \eqref{balance}
+gives $r_a=0$ and $u_b=u_a$ whenever $w_{ab}>0$.
+If a centre at $a+(e-f)/2$ were missing, both possible paths
+charged to that centre in Section~4 would have to be missing, since otherwise $r_a>0$. Their endpoints
+are $a+(e+f)$ and $a-(e+f)$, since the two ordered pairs are
+$(e,f)$ and $(-f,-e)$. Both endpoints would therefore be interior and
+active. One is in the row below $a$, a contradiction.
+The same conclusion holds in the highest active row.
+
+\textbf{Side lengths.}
+Each row or column of $\A$ is an interval by convexity.
+On any such interval containing an active vertex, \eqref{split} gives
+a nonzero nonnegative eigenvector of a path graph. It is strictly
+positive and has the largest eigenvalue. For a path with $m$ vertices
+this eigenvalue is $2\cos(\pi/(m+1))$. Thus every active row and column
+contains the same number $m$ of consecutive vertices.
+
+Translate the lowest active row to $(1,0),\ldots,(m,0)$.
+All four cells incident with each of these vertices are present,
+so $\overline\Omega$ contains $[0,m+1]\times[-1,1]$.
+The points $(0,0),(m+1,0),(1,-1)$ lie on the boundary, since they
+cannot be active. Hence the lines $x=0$, $x=m+1$, $y=-1$ support
+$\Omega$. Every active row must now occupy the same $m$ columns.
+Each of these columns has $m$ consecutive active vertices beginning
+at height zero. Thus the highest row is at height $m-1$.
+Its intact cells give the opposite support $y=m$ and both upper corners.
+Convexity yields $\overline\Omega=[0,m+1]\times[-1,m]$.
+
+Conversely, on an axis-parallel square of side $Nh$, $N\ge2$, separation
+of variables gives $\rho_h=4\cos(\pi/N)$ and
+$\lambda=2\pi^2/(Nh)^2$. Both equalities follow.\hfill$\square$
+
+\textbf{Scope.}
+The proof also works when the side normals and integer offsets in
+Section~2 are imposed directly, even if some vertices lie off the grid.
+Reentrant corners can
+reverse the sign for fine meshes, as in the singular case treated
+by Armentano and Dur\'an \cite{AD}.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\bibitem{F} G.~E.~Forsythe,
+\href{https://doi.org/10.2140/pjm.1954.4.467}{Asymptotic lower bounds for the frequencies of certain polygonal membranes},
+\emph{Pacific J. Math.} \textbf{4} (1954), 467--480.
+The conjecture is on \href{https://msp.org/pjm/1954/4-3/pjm-v4-n3-p08-p.pdf\#page=5}{p.~470}.
+\bibitem{AD} M.~G.~Armentano and R.~G.~Dur\'an,
+\href{https://doi.org/10.1002/num.10058}{Mass-lumping or not mass-lumping for eigenvalue problems},
+\emph{Numer. Methods Partial Differential Equations} \textbf{19} (2003), 653--664.
+\end{thebibliography}
+\endgroup
+\end{document}
